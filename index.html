@@ -457,7 +457,7 @@
       /* Fast glitch across all text every time the page loads/reloads. */
       h1,
       nav a,
-      .bio,
+      .bio-text,
       .coming-soon-text,
       .events h2,
       .events li,
@@ -469,7 +469,7 @@
       nav a:nth-child(3) { animation-delay: 0.21s; }
       nav a:nth-child(4) { animation-delay: 0.23s; }
       nav a:nth-child(5) { animation-delay: 0.25s; }
-      .bio { animation-delay: 0.22s; }
+      .bio-text { animation-delay: 0.22s; }
       .coming-soon-text { animation-delay: 0.26s; }
       .events h2, .events li { animation-delay: 0.2s; }
       .footer { animation-delay: 0.29s; }
@@ -561,10 +561,59 @@
           filter: none;
         }
       }
+      /* Bio text glitches like the band logo: strong on load, hover and press. */
+      .bio-text {
+        display: inline-block;
+        animation: bio-text-glitch 0.48s steps(2, end) 0.22s 3 backwards;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .bio:hover .bio-text { animation: bio-text-glitch 0.22s steps(2, end) infinite; }
+      }
+      .bio:active .bio-text { animation: bio-text-glitch 0.22s steps(2, end) infinite; }
+      @keyframes bio-text-glitch {
+        0%, 100% {
+          transform: translate(0, 0) skewX(0deg);
+          clip-path: inset(0 0 0 0);
+          filter: none;
+          text-shadow: 1px 0 rgba(0, 0, 0, 0.22);
+        }
+        18% {
+          transform: translate(-7px, 2px) skewX(-8deg);
+          clip-path: inset(0 0 48% 0);
+          filter: invert(1) contrast(1.6);
+          text-shadow: 9px 0 rgba(255, 46, 136, 1), -9px 0 rgba(0, 229, 255, 1);
+        }
+        36% {
+          transform: translate(7px, -2px) skewX(7deg) scaleY(1.04);
+          clip-path: inset(42% 0 0 0);
+          filter: contrast(1.8) saturate(2.2);
+          text-shadow: -10px 2px rgba(255, 46, 136, 1), 10px -2px rgba(0, 229, 255, 1), 0 3px rgba(57, 255, 106, 0.85);
+        }
+        54% {
+          transform: translate(-5px, -1px) skewX(-5deg) scaleX(1.02);
+          clip-path: inset(18% 0 28% 0);
+          filter: invert(0.85) contrast(1.5);
+          text-shadow: 7px -3px rgba(0, 229, 255, 1), -7px 3px rgba(255, 46, 136, 1);
+        }
+        72% {
+          transform: translate(5px, 2px) skewX(9deg);
+          clip-path: inset(0 0 0 0);
+          filter: saturate(2.6) contrast(1.7);
+          text-shadow: -8px 0 rgba(57, 255, 106, 0.95), 8px 0 rgba(255, 46, 136, 1), 0 -3px rgba(0, 229, 255, 0.95);
+        }
+        88% {
+          transform: translate(-3px, 1px) skewX(-3deg);
+          clip-path: inset(30% 0 12% 0);
+          filter: contrast(1.5);
+          text-shadow: 5px 0 rgba(255, 46, 136, 0.9), -5px 0 rgba(0, 229, 255, 0.9);
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         h1,
         nav a,
-        .bio,
+        .bio-text,
+        .bio:hover .bio-text,
+        .bio:active .bio-text,
         .coming-soon-text,
         .coming-soon::after,
         .coming-soon .light,
@@ -612,7 +661,7 @@
       </header>
 
       <main id="about" aria-label="Bio">
-        <p class="bio">Bio: Garage/Lo-Fi - DIY project for weirdos and misfits</p>
+        <p class="bio"><span class="bio-text">Bio: Garage/Lo-Fi - DIY project for weirdos and misfits</span></p>
         <div class="coming-soon" role="note" aria-label="Coming soon">
           <span class="light" aria-hidden="true"></span>
           <span class="light light-delay" aria-hidden="true"></span>
