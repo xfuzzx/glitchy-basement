@@ -4,6 +4,7 @@ Garage/Lo-Fi - DIY project for weirdos and misfits
 
 Static artist page, published free with GitHub Pages from the `main` branch (root).
 Free address: https://xfuzzx.github.io/glitchy-basement/
+Live since 9 December 2026.
 
 Info and graphics only — no audio files are hosted here. Music links out to
 YouTube / Spotify once the music is released.
