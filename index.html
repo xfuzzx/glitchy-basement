@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>Glitchy Basement</title>
     <style>
@@ -35,16 +35,14 @@
       html, body { margin: 0; padding: 0; }
 
       body {
-        color: #fff;
+        color: #111;
         font-family: "VT323", "Courier New", monospace;
         -webkit-tap-highlight-color: transparent;
-        background-color: #141418;
-        /* Original hatched backdrop: fine diagonal lines, CRT scanlines,
-           and a dark falloff so the neon type stays readable. */
-        background-image:
-          radial-gradient(120% 90% at 30% 0%, transparent 40%, rgba(0, 0, 0, 0.55) 100%),
-          repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px),
-          repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.16) 0 1px, rgba(0, 0, 0, 0.35) 1px 2px, transparent 2px 5px);
+        background-color: #fff;
+        /* Supplied halftone backdrop: black dots on white, recreated as a
+           seamless repeating pattern at the image's 18px spacing. */
+        background-image: radial-gradient(circle, #000 0 6px, transparent 6.5px);
+        background-size: 18px 18px;
         background-attachment: fixed;
       }
       a { color: inherit; }
@@ -72,7 +70,7 @@
         font-weight: 400;
         font-size: clamp(64px, 5.8vw, 118px);
         line-height: 0.98;
-        color: var(--pink-soft);
+        color: var(--pink);
         text-shadow:
           4px 0 rgba(0, 229, 255, 0.8),
           -4px 0 rgba(57, 255, 106, 0.55),
@@ -92,6 +90,7 @@
         text-transform: uppercase;
         color: var(--ink);
         background: var(--pink);
+        border: 2px solid var(--ink);
         text-decoration: none;
         padding: 5px 12px 3px;
         box-shadow: 5px 5px 0 rgba(0, 229, 255, 0.85);
@@ -237,7 +236,7 @@
         margin: 16vh 0 0;
       }
       .art .frame {
-        border: 2px dashed rgba(255, 255, 255, 0.95);
+        border: 2px dashed rgba(0, 0, 0, 0.95);
         box-shadow:
           9px 9px 0 rgba(255, 46, 136, 0.55),
           -9px -9px 0 rgba(0, 229, 255, 0.35);
@@ -262,15 +261,20 @@
         text-transform: uppercase;
         color: var(--ink);
         background: #fff;
+        border: 2px solid var(--ink);
         box-shadow: 5px 5px 0 rgba(57, 255, 106, 0.8);
       }
       .events ul {
+        width: fit-content;
+        max-width: 100%;
         margin: 0;
-        padding: 0;
+        padding: 6px 12px 4px;
         list-style: none;
         font-size: 24px;
         line-height: 1.4;
-        text-shadow: 2px 2px 0 #000;
+        color: #111;
+        background: rgba(255, 255, 255, 0.88);
+        text-shadow: 2px 2px 0 rgba(255, 46, 136, 0.35);
       }
       .events li::before {
         content: "» ";
@@ -280,11 +284,15 @@
       .footer {
         grid-area: footer;
         align-self: end;
+        width: fit-content;
+        max-width: 100%;
         margin-top: 44px;
+        padding: 4px 10px 2px;
         font-size: 20px;
         letter-spacing: 0.04em;
-        color: rgba(255, 255, 255, 0.78);
-        text-shadow: 2px 2px 0 #000;
+        color: rgba(0, 0, 0, 0.82);
+        background: rgba(255, 255, 255, 0.88);
+        text-shadow: 2px 2px 0 rgba(255, 46, 136, 0.3);
       }
 
       /* ---- phone: single column ---- */
