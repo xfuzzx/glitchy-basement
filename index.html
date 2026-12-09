@@ -149,6 +149,7 @@
       }
       /* ---- left column: next events ---- */
       .events { grid-area: events; margin-top: 44px; }
+      .events[hidden] { display: none; }
       .events h2 {
         display: inline-block;
         margin: 0 0 16px -22px;
@@ -203,7 +204,7 @@
         <h1>Glitchy<br />Basement</h1>
         <nav aria-label="Sections">
           <a href="#about">About</a>
-          <a href="#next-events"><span>Gigs</span></a>
+          <a href="#next-events" id="gigs-toggle" aria-expanded="false" aria-controls="next-events"><span>Gigs</span></a>
         </nav>
       </header>
 
@@ -222,12 +223,30 @@
         </div>
       </figure>
 
-      <section class="events" id="next-events" aria-labelledby="next-events-heading">
+      <section class="events" id="next-events" aria-labelledby="next-events-heading" hidden>
         <h2 id="next-events-heading">Gigs</h2>
         <ul>
           <li>No events listed yet</li>
         </ul>
       </section>
     </div>
+    <script>
+      const gigsToggle = document.getElementById("gigs-toggle");
+      const gigsSection = document.getElementById("next-events");
+
+      function setGigs(open) {
+        gigsSection.hidden = !open;
+        gigsToggle.setAttribute("aria-expanded", String(open));
+      }
+
+      gigsToggle.addEventListener("click", (event) => {
+        event.preventDefault();
+        const open = gigsSection.hidden;
+        setGigs(open);
+        if (open) gigsSection.scrollIntoView({ block: "nearest" });
+      });
+
+      if (window.location.hash === "#next-events") setGigs(true);
+    </script>
   </body>
 </html>
