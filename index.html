@@ -36,7 +36,6 @@
 
       body {
         position: relative;
-        overflow-x: hidden;
         color: #fff;
         font-family: "VT323", "Courier New", monospace;
         -webkit-tap-highlight-color: transparent;
@@ -47,27 +46,22 @@
         background-attachment: fixed;
       }
       /* Hypnotic black-and-white spiral turning slowly behind the page. */
-      body::before {
-        content: "";
+      .hypnotic-background {
         position: fixed;
         z-index: 0;
-        left: 50%;
-        top: 50%;
-        width: 220vmax;
-        height: 220vmax;
+        inset: -70vmax;
         pointer-events: none;
-        opacity: 0.58;
+        opacity: 0.5;
         background:
           radial-gradient(circle, transparent 0 10%, rgba(0, 0, 0, 0.18) 55%, rgba(0, 0, 0, 0.72) 100%),
           repeating-conic-gradient(from 0deg at 50% 50%, #fff 0deg 7deg, #000 7deg 14deg);
-        transform: translate(-50%, -50%) rotate(0deg);
         animation: hypnotic-spin 42s linear infinite;
       }
       @keyframes hypnotic-spin {
-        to { transform: translate(-50%, -50%) rotate(360deg); }
+        to { transform: rotate(360deg); }
       }
       @media (prefers-reduced-motion: reduce) {
-        body::before { animation: none; }
+        .hypnotic-background { animation: none; }
       }
       a { color: inherit; }
 
@@ -426,6 +420,7 @@
     </style>
   </head>
   <body>
+    <div class="hypnotic-background" aria-hidden="true"></div>
     <div class="page">
       <header class="head">
         <h1>Glitchy<br />Basement</h1>
