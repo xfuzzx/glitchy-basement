@@ -248,8 +248,8 @@
           grid-template-areas:
             "head"
             "main"
-            "art"
             "events"
+            "art"
             "footer";
           row-gap: 38px;
           padding: 20px 16px 48px;
@@ -259,6 +259,7 @@
         main { padding-top: 0; }
         .bio { font-size: 29px; }
         .art { margin-top: 0; }
+        .page:not(:has(> .events:not([hidden]))) .art { margin-top: -38px; }
         .events { margin-top: 0; }
         .events h2 { margin-left: -16px; padding-left: 16px; }
         .footer { margin-top: 0; font-size: 19px; }
