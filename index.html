@@ -40,28 +40,22 @@
         font-family: "VT323", "Courier New", monospace;
         -webkit-tap-highlight-color: transparent;
         background-color: #000;
-        /* Inverted halftone dots over a black base. */
-        background-image: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 5px, transparent 5.5px);
-        background-size: 18px 18px;
-        background-attachment: fixed;
+        /* Hypnotic white rings pulsing over inverted halftone dots. */
+        background-image:
+          repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.42) 0 4px, transparent 4px 36px),
+          radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 5px, transparent 5.5px);
+        background-size: 140vmax 140vmax, 18px 18px;
+        background-position: center, 0 0;
+        background-repeat: no-repeat, repeat;
+        background-attachment: fixed, fixed;
+        animation: hypnotic-pulse 7s ease-in-out infinite alternate;
       }
-      /* Hypnotic black-and-white spiral turning slowly behind the page. */
-      .hypnotic-background {
-        position: fixed;
-        z-index: 0;
-        inset: -70vmax;
-        pointer-events: none;
-        opacity: 0.5;
-        background:
-          radial-gradient(circle, transparent 0 10%, rgba(0, 0, 0, 0.18) 55%, rgba(0, 0, 0, 0.72) 100%),
-          repeating-conic-gradient(from 0deg at 50% 50%, #fff 0deg 7deg, #000 7deg 14deg);
-        animation: hypnotic-spin 42s linear infinite;
-      }
-      @keyframes hypnotic-spin {
-        to { transform: rotate(360deg); }
+      @keyframes hypnotic-pulse {
+        from { background-size: 122vmax 122vmax, 18px 18px; }
+        to { background-size: 158vmax 158vmax, 18px 18px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .hypnotic-background { animation: none; }
+        body { animation: none; }
       }
       a { color: inherit; }
 
@@ -394,6 +388,77 @@
         text-shadow: 2px 2px 0 rgba(255, 46, 136, 0.3);
       }
 
+      /* Fast glitch across all text every time the page loads/reloads. */
+      h1,
+      nav a,
+      .bio,
+      .coming-soon-text,
+      .events h2,
+      .events li,
+      .footer {
+        animation: page-load-text-glitch 0.62s steps(2, end) backwards;
+      }
+      nav a:nth-child(1) { animation-delay: 0.02s; }
+      nav a:nth-child(2) { animation-delay: 0.04s; }
+      nav a:nth-child(3) { animation-delay: 0.06s; }
+      nav a:nth-child(4) { animation-delay: 0.08s; }
+      nav a:nth-child(5) { animation-delay: 0.1s; }
+      .bio { animation-delay: 0.07s; }
+      .coming-soon-text { animation-delay: 0.11s; }
+      .events h2, .events li { animation-delay: 0.05s; }
+      .footer { animation-delay: 0.14s; }
+      @keyframes page-load-text-glitch {
+        0% {
+          translate: 0 0;
+          rotate: 0deg;
+          filter: none;
+        }
+        15% {
+          translate: -5px 1px;
+          rotate: -1.5deg;
+          filter: contrast(1.7) saturate(2);
+          text-shadow: 7px 0 rgba(255, 46, 136, 0.95), -7px 0 rgba(0, 229, 255, 0.9), 0 3px rgba(57, 255, 106, 0.75);
+        }
+        30% {
+          translate: 5px -2px;
+          rotate: 1.2deg;
+          filter: contrast(1.4) invert(0.12);
+          text-shadow: -8px 2px rgba(255, 46, 136, 0.95), 8px -2px rgba(0, 229, 255, 0.9);
+        }
+        45% {
+          translate: -4px 2px;
+          rotate: -0.8deg;
+          filter: saturate(2.4);
+          text-shadow: 5px -3px rgba(0, 229, 255, 0.95), -5px 3px rgba(255, 46, 136, 0.95);
+        }
+        60% {
+          translate: 4px 1px;
+          rotate: 1.6deg;
+          filter: contrast(1.8);
+          text-shadow: -6px 0 rgba(57, 255, 106, 0.9), 6px 0 rgba(255, 46, 136, 0.95), 0 -3px rgba(0, 229, 255, 0.85);
+        }
+        78% {
+          translate: -2px -1px;
+          rotate: -0.5deg;
+          filter: saturate(1.6);
+          text-shadow: 4px 0 rgba(255, 46, 136, 0.8), -4px 0 rgba(0, 229, 255, 0.8);
+        }
+        100% {
+          translate: 0 0;
+          rotate: 0deg;
+          filter: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        h1,
+        nav a,
+        .bio,
+        .coming-soon-text,
+        .events h2,
+        .events li,
+        .footer { animation: none; }
+      }
+
       /* ---- phone: single column ---- */
       @media (max-width: 820px) {
         .page {
@@ -420,7 +485,6 @@
     </style>
   </head>
   <body>
-    <div class="hypnotic-background" aria-hidden="true"></div>
     <div class="page">
       <header class="head">
         <h1>Glitchy<br />Basement</h1>
