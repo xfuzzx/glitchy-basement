@@ -110,7 +110,7 @@
           -3px 0 rgba(0, 229, 255, 0.4);
       }
       h1:hover,
-      h1.glitch-hover { animation: logo-glitch 0.32s steps(2, end) infinite !important; }
+      h1.glitch-hover { animation: logo-glitch 0.38s steps(2, end) infinite !important; }
       @keyframes logo-glitch {
         0%, 100% {
           transform: rotate(-2deg) translate(0, 0) skewX(-1deg);
@@ -465,10 +465,11 @@
       /* Fast band-name/bio glitch on refresh, then it stops; afterwards hover only. */
       h1,
       .bio-text {
-        animation: page-load-text-glitch 0.28s steps(2, end) backwards;
+        animation: page-load-text-glitch 0.22s steps(2, end) backwards;
       }
-      .bio-text { animation-delay: 0.16s; }
-      h1 { animation: logo-load-glitch 0.28s steps(2, end) 0.08s 3 backwards; }
+      .bio-text { animation-delay: 0.55s; }
+      h1 { animation: logo-load-glitch 0.22s steps(2, end) 0.45s 4 backwards; }
+      h1.refresh-glitch { animation: logo-load-glitch 0.22s steps(2, end) 6 !important; }
       @keyframes logo-load-glitch {
         0%, 100% {
           transform: rotate(-2deg) translate(0, 0) skewX(-1deg);
@@ -558,10 +559,11 @@
       /* Bio text glitches like the band logo: fast on refresh, slower on hover only. */
       .bio-text {
         display: inline-block;
-        animation: bio-text-glitch 0.28s steps(2, end) 0.16s 3 backwards;
+        animation: bio-text-glitch 0.22s steps(2, end) 0.55s 4 backwards;
       }
       .bio:hover .bio-text,
-      .bio.glitch-hover .bio-text { animation: bio-text-glitch 0.32s steps(2, end) infinite !important; }
+      .bio.glitch-hover .bio-text { animation: bio-text-glitch 0.38s steps(2, end) infinite !important; }
+      .bio.refresh-glitch .bio-text { animation: bio-text-glitch 0.22s steps(2, end) 6 !important; }
       @keyframes bio-text-glitch {
         0%, 100% {
           transform: translate(0, 0) skewX(0deg);
@@ -720,8 +722,17 @@
         if (window.location.hash === `#${panel.section.id}`) setPanel(panel, true);
       });
 
+      // Fast refresh glitch once the page is visible, then stop.
+      const glitchTargets = [...document.querySelectorAll("h1, .bio")];
+      window.setTimeout(() => {
+        glitchTargets.forEach((element) => element.classList.add("refresh-glitch"));
+        window.setTimeout(() => {
+          glitchTargets.forEach((element) => element.classList.remove("refresh-glitch"));
+        }, 1450);
+      }, 250);
+
       // Force the hover glitch on desktop, even if hover media queries fail.
-      document.querySelectorAll("h1, .bio").forEach((element) => {
+      glitchTargets.forEach((element) => {
         const startGlitch = () => element.classList.add("glitch-hover");
         const stopGlitch = () => element.classList.remove("glitch-hover");
         element.addEventListener("pointerenter", startGlitch);
