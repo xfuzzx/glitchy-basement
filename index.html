@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&display=swap" rel="stylesheet" />
     <title>Glitchy Basement</title>
     <style>
       @font-face {
@@ -37,7 +40,7 @@
       body {
         position: relative;
         color: #fff;
-        font-family: "VT323", "Courier New", monospace;
+        font-family: "Caveat Brush", "Comic Sans MS", cursive;
         -webkit-tap-highlight-color: transparent;
         background-color: #000;
         /* Hypnotic white rings pulsing over inverted halftone dots. */
@@ -142,9 +145,9 @@
         margin-top: 22px;
       }
       nav a {
-        font-size: 30px;
+        font-size: 29px;
         line-height: 1;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.03em;
         text-transform: uppercase;
         color: var(--ink);
         background:
@@ -153,7 +156,7 @@
         border: 3px solid #111;
         border-radius: 2px 6px 3px 5px / 5px 3px 6px 2px;
         text-decoration: none;
-        padding: 6px 14px 4px;
+        padding: 8px 14px 5px;
         box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.85);
         transform-origin: left center;
       }
@@ -176,14 +179,20 @@
       main { grid-area: main; padding-top: 18px; }
       .bio {
         margin: 0;
-        font-size: clamp(28px, 2vw, 38px);
-        line-height: 1.25;
-        color: var(--pink-soft);
-        background: rgba(0, 0, 0, 0.78);
-        border: 2px dashed rgba(255, 255, 255, 0.9);
+        font-size: clamp(27px, 2vw, 36px);
+        line-height: 1.12;
+        letter-spacing: 0.015em;
+        text-transform: uppercase;
+        color: #111;
+        background:
+          repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 4px),
+          linear-gradient(100deg, #fff, #f2efe6);
+        border: 3px solid #111;
+        border-radius: 2px 8px 3px 7px / 7px 3px 8px 2px;
         padding: 16px 18px 12px;
-        box-shadow: 7px 7px 0 rgba(0, 229, 255, 0.45);
-        text-shadow: 2px 0 rgba(0, 229, 255, 0.55);
+        box-shadow: 7px 8px 0 rgba(0, 0, 0, 0.85);
+        transform: rotate(-0.7deg);
+        text-shadow: 1px 0 rgba(0, 0, 0, 0.22);
       }
 
       .coming-soon {
@@ -209,9 +218,10 @@
           linear-gradient(96deg, transparent 0 42%, rgba(0, 0, 0, 0.22) 43% 45%, transparent 46% 100%);
         box-shadow: 8px 9px 0 rgba(0, 0, 0, 0.75), 0 0 28px rgba(255, 26, 26, 0.9);
         color: #fff;
-        font-size: clamp(30px, 2.4vw, 42px);
+        font-size: clamp(29px, 2.3vw, 40px);
         line-height: 1;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
         text-align: center;
         animation: coming-soon-gif 0.7s steps(1, end) infinite;
       }
@@ -343,11 +353,11 @@
       .events h2 {
         display: inline-block;
         margin: 0 0 16px -22px;
-        padding: 4px 14px 2px 22px;
-        font-size: 30px;
+        padding: 6px 14px 3px 22px;
+        font-size: 29px;
         font-weight: 400;
         line-height: 1.1;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.03em;
         text-transform: uppercase;
         color: var(--ink);
         background:
@@ -364,8 +374,10 @@
         margin: 0;
         padding: 6px 12px 4px;
         list-style: none;
-        font-size: 24px;
-        line-height: 1.4;
+        font-size: 23px;
+        line-height: 1.25;
+        letter-spacing: 0.015em;
+        text-transform: uppercase;
         color: #111;
         background: rgba(255, 255, 255, 0.88);
         text-shadow: 2px 2px 0 rgba(255, 46, 136, 0.35);
@@ -382,8 +394,9 @@
         max-width: 100%;
         margin-top: 44px;
         padding: 4px 10px 2px;
-        font-size: 20px;
-        letter-spacing: 0.04em;
+        font-size: 19px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
         color: rgba(0, 0, 0, 0.82);
         background: rgba(255, 255, 255, 0.88);
         text-shadow: 2px 2px 0 rgba(255, 46, 136, 0.3);
@@ -520,14 +533,14 @@
           padding: 20px 16px 48px;
         }
         h1 { font-size: clamp(60px, 18vw, 88px); }
-        nav a { font-size: 27px; }
+        nav a { font-size: 26px; }
         main { padding-top: 0; }
-        .bio { font-size: 29px; }
+        .bio { font-size: 28px; }
         .art { margin-top: 0; }
         .page:not(:has(> .events:not([hidden]))) .art { margin-top: -38px; }
         .events { margin-top: 0; }
         .events h2 { margin-left: -16px; padding-left: 16px; }
-        .footer { margin-top: 0; font-size: 19px; }
+        .footer { margin-top: 0; font-size: 18px; }
       }
     </style>
   </head>
