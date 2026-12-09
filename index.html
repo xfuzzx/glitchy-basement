@@ -35,19 +35,45 @@
       html, body { margin: 0; padding: 0; }
 
       body {
+        position: relative;
+        overflow-x: hidden;
         color: #fff;
         font-family: "VT323", "Courier New", monospace;
         -webkit-tap-highlight-color: transparent;
         background-color: #000;
-        /* Supplied halftone backdrop inverted: white dots on black,
-           recreated as a seamless repeating pattern at 18px spacing. */
-        background-image: radial-gradient(circle, #fff 0 6px, transparent 6.5px);
+        /* Inverted halftone dots over a black base. */
+        background-image: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 5px, transparent 5.5px);
         background-size: 18px 18px;
         background-attachment: fixed;
+      }
+      /* Hypnotic black-and-white spiral turning slowly behind the page. */
+      body::before {
+        content: "";
+        position: fixed;
+        z-index: 0;
+        left: 50%;
+        top: 50%;
+        width: 220vmax;
+        height: 220vmax;
+        pointer-events: none;
+        opacity: 0.3;
+        background:
+          radial-gradient(circle, transparent 0 16%, rgba(0, 0, 0, 0.42) 52%, rgba(0, 0, 0, 0.9) 100%),
+          repeating-conic-gradient(from 0deg at 50% 50%, #fff 0deg 5deg, #000 5deg 10deg);
+        transform: translate(-50%, -50%) rotate(0deg);
+        animation: hypnotic-spin 42s linear infinite;
+      }
+      @keyframes hypnotic-spin {
+        to { transform: translate(-50%, -50%) rotate(360deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body::before { animation: none; }
       }
       a { color: inherit; }
 
       .page {
+        position: relative;
+        z-index: 1;
         display: grid;
         grid-template-columns: 30% 33% 1fr;
         grid-template-areas:
