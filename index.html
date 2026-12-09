@@ -218,7 +218,9 @@
         <nav aria-label="Sections">
           <a href="./">Home</a>
           <a href="#about">About</a>
-          <a href="#next-events" id="gigs-toggle" aria-expanded="false" aria-controls="next-events"><span>Gigs</span></a>
+          <a href="#next-events" id="gigs-toggle" data-panel-toggle aria-expanded="false" aria-controls="next-events"><span>Gigs</span></a>
+          <a href="#links" id="links-toggle" data-panel-toggle aria-expanded="false" aria-controls="links">Links</a>
+          <a href="#booking" id="booking-toggle" data-panel-toggle aria-expanded="false" aria-controls="booking">Booking</a>
         </nav>
       </header>
 
@@ -244,25 +246,43 @@
         </ul>
       </section>
 
+      <section class="events" id="links" aria-labelledby="links-heading" hidden>
+        <h2 id="links-heading">Links</h2>
+        <ul>
+          <li>No links listed yet</li>
+        </ul>
+      </section>
+
+      <section class="events" id="booking" aria-labelledby="booking-heading" hidden>
+        <h2 id="booking-heading">Booking</h2>
+        <ul>
+          <li>Booking contact coming soon</li>
+        </ul>
+      </section>
+
       <footer class="footer">© 2027 Glitchy Basement. All rights reserved.</footer>
     </div>
     <script>
-      const gigsToggle = document.getElementById("gigs-toggle");
-      const gigsSection = document.getElementById("next-events");
+      const panels = [...document.querySelectorAll("[data-panel-toggle]")].map((toggle) => ({
+        toggle,
+        section: document.getElementById(toggle.getAttribute("aria-controls")),
+      }));
 
-      function setGigs(open) {
-        gigsSection.hidden = !open;
-        gigsToggle.setAttribute("aria-expanded", String(open));
+      function setPanel(panel, open) {
+        panel.section.hidden = !open;
+        panel.toggle.setAttribute("aria-expanded", String(open));
       }
 
-      gigsToggle.addEventListener("click", (event) => {
-        event.preventDefault();
-        const open = gigsSection.hidden;
-        setGigs(open);
-        if (open) gigsSection.scrollIntoView({ block: "nearest" });
-      });
+      panels.forEach((panel) => {
+        panel.toggle.addEventListener("click", (event) => {
+          event.preventDefault();
+          const open = panel.section.hidden;
+          panels.forEach((other) => setPanel(other, other === panel && open));
+          if (open) panel.section.scrollIntoView({ block: "nearest" });
+        });
 
-      if (window.location.hash === "#next-events") setGigs(true);
+        if (window.location.hash === `#${panel.section.id}`) setPanel(panel, true);
+      });
     </script>
   </body>
 </html>
