@@ -65,16 +65,26 @@
       /* ---- left column: name + nav ---- */
       .head { grid-area: head; }
       h1 {
+        display: inline-block;
+        max-width: 100%;
         margin: 0;
+        padding: 12px 18px 8px;
         font-family: "Pirata One", "Old English Text MT", serif;
         font-weight: 400;
         font-size: clamp(64px, 5.8vw, 118px);
         line-height: 0.98;
-        color: var(--pink);
+        color: #111;
+        background:
+          repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 4px),
+          linear-gradient(100deg, #fff, #f2efe6);
+        border: 4px solid #111;
+        border-radius: 3px 8px 2px 7px / 7px 2px 8px 3px;
+        box-shadow: 7px 8px 0 rgba(0, 0, 0, 0.85);
+        transform: rotate(-1.3deg);
+        transform-origin: left center;
         text-shadow:
-          4px 0 rgba(0, 229, 255, 0.8),
-          -4px 0 rgba(57, 255, 106, 0.55),
-          0 0 22px rgba(255, 46, 136, 0.5);
+          3px 0 rgba(255, 46, 136, 0.45),
+          -3px 0 rgba(0, 229, 255, 0.4);
       }
       nav {
         display: flex;
@@ -89,31 +99,29 @@
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: var(--ink);
-        background: var(--pink);
-        border: 2px solid var(--ink);
-        text-decoration: none;
-        padding: 5px 12px 3px;
-        box-shadow: 5px 5px 0 rgba(0, 229, 255, 0.85);
-      }
-      nav a#gigs-toggle {
         background:
-          repeating-linear-gradient(-45deg, var(--hazard) 0 10px, #111 10px 20px);
-        box-shadow: 5px 5px 0 rgba(255, 46, 136, 0.85);
+          repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 4px),
+          linear-gradient(100deg, #fff, #f2efe6);
+        border: 3px solid #111;
+        border-radius: 2px 6px 3px 5px / 5px 3px 6px 2px;
+        text-decoration: none;
+        padding: 6px 14px 4px;
+        box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.85);
+        transform-origin: left center;
       }
-      nav a#gigs-toggle span {
-        background: var(--hazard);
-        padding: 0 6px;
+      nav a:nth-child(odd) { transform: rotate(-1.1deg); }
+      nav a:nth-child(even) {
+        transform: rotate(0.8deg);
+        border-radius: 6px 2px 5px 3px / 3px 6px 2px 5px;
       }
+      nav a#gigs-toggle span { padding: 0; }
       nav a:hover, nav a:focus-visible {
-        background: #fff;
-        box-shadow: -5px 5px 0 var(--pink);
+        background: var(--pink);
+        box-shadow: -4px 5px 0 rgba(0, 0, 0, 0.85);
       }
       nav a#gigs-toggle:hover, nav a#gigs-toggle:focus-visible {
-        background: #fff;
-        box-shadow: -5px 5px 0 var(--cyan);
-      }
-      nav a#gigs-toggle:hover span, nav a#gigs-toggle:focus-visible span {
-        background: #fff;
+        background: var(--hazard);
+        box-shadow: -4px 5px 0 rgba(0, 0, 0, 0.85);
       }
 
       /* ---- centre column: bio ---- */
@@ -139,9 +147,9 @@
         gap: 12px;
         margin-top: 24px;
         padding: 14px 14px 10px;
-        border: 3px solid #fff;
-        border-radius: 2px 8px 3px 10px / 9px 3px 10px 2px;
-        outline: 2px dashed rgba(255, 255, 255, 0.65);
+        border: 4px solid #111;
+        border-radius: 2px 9px 3px 8px / 8px 3px 9px 2px;
+        outline: 2px solid rgba(255, 255, 255, 0.75);
         outline-offset: -9px;
         background-color: #ff1a1a;
         background-image:
@@ -204,14 +212,14 @@
       @keyframes coming-soon-gif {
         0%, 49% {
           background-color: #ff1a1a;
-          border-color: #fff;
+          border-color: #111;
           color: #fff;
           box-shadow: 8px 9px 0 rgba(0, 0, 0, 0.75), 0 0 28px rgba(255, 26, 26, 0.9);
           transform: rotate(-1.2deg) translate(0, 0);
         }
         50%, 100% {
           background-color: #0a0000;
-          border-color: #ff1a1a;
+          border-color: #111;
           color: #ff1a1a;
           box-shadow: 8px 9px 0 rgba(0, 0, 0, 0.9), 0 0 10px rgba(255, 26, 26, 0.45);
           transform: rotate(-0.5deg) translate(1px, -1px);
@@ -260,9 +268,13 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--ink);
-        background: #fff;
-        border: 2px solid var(--ink);
-        box-shadow: 5px 5px 0 rgba(57, 255, 106, 0.8);
+        background:
+          repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 4px),
+          linear-gradient(100deg, #fff, #f2efe6);
+        border: 3px solid #111;
+        border-radius: 2px 6px 3px 5px / 5px 3px 6px 2px;
+        box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.85);
+        transform: rotate(-1deg);
       }
       .events ul {
         width: fit-content;
