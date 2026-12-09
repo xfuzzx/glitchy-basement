@@ -110,8 +110,7 @@
           -3px 0 rgba(0, 229, 255, 0.4);
       }
       h1:hover,
-      h1.glitch-hover,
-      h1:active { animation: logo-glitch 0.18s steps(2, end) infinite !important; }
+      h1.glitch-hover { animation: logo-glitch 0.32s steps(2, end) infinite !important; }
       @keyframes logo-glitch {
         0%, 100% {
           transform: rotate(-2deg) translate(0, 0) skewX(-1deg);
@@ -150,7 +149,7 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        h1:hover, h1:active { animation: none; }
+        h1:hover { animation: none; }
       }
       nav {
         display: flex;
@@ -463,27 +462,13 @@
         text-shadow: 1px 0 rgba(0, 0, 0, 0.18);
       }
 
-      /* Fast glitch across all text every time the page loads/reloads. */
+      /* Fast band-name/bio glitch on refresh, then it stops; afterwards hover only. */
       h1,
-      nav a,
-      .bio-text,
-      .coming-soon-text,
-      .events h2,
-      .events li,
-      .footer {
-        animation: page-load-text-glitch 0.85s steps(2, end) backwards;
+      .bio-text {
+        animation: page-load-text-glitch 0.28s steps(2, end) backwards;
       }
-      nav a:nth-child(1) { animation-delay: 0.17s; }
-      nav a:nth-child(2) { animation-delay: 0.19s; }
-      nav a:nth-child(3) { animation-delay: 0.21s; }
-      nav a:nth-child(4) { animation-delay: 0.23s; }
-      nav a:nth-child(5) { animation-delay: 0.25s; }
-      .bio-text { animation-delay: 0.22s; }
-      .coming-soon-text { animation-delay: 0.26s; }
-      .events h2, .events li { animation-delay: 0.2s; }
-      .footer { animation-delay: 0.29s; }
-      /* Extra-strong logo glitch so it is unmistakable on every reload. */
-      h1 { animation: logo-load-glitch 0.48s steps(2, end) 0.15s 3 backwards; }
+      .bio-text { animation-delay: 0.16s; }
+      h1 { animation: logo-load-glitch 0.28s steps(2, end) 0.08s 3 backwards; }
       @keyframes logo-load-glitch {
         0%, 100% {
           transform: rotate(-2deg) translate(0, 0) skewX(-1deg);
@@ -570,14 +555,13 @@
           filter: none;
         }
       }
-      /* Bio text glitches like the band logo: strong on load, hover and press. */
+      /* Bio text glitches like the band logo: fast on refresh, slower on hover only. */
       .bio-text {
         display: inline-block;
-        animation: bio-text-glitch 0.48s steps(2, end) 0.22s 3 backwards;
+        animation: bio-text-glitch 0.28s steps(2, end) 0.16s 3 backwards;
       }
       .bio:hover .bio-text,
-      .bio.glitch-hover .bio-text,
-      .bio:active .bio-text { animation: bio-text-glitch 0.18s steps(2, end) infinite !important; }
+      .bio.glitch-hover .bio-text { animation: bio-text-glitch 0.32s steps(2, end) infinite !important; }
       @keyframes bio-text-glitch {
         0%, 100% {
           transform: translate(0, 0) skewX(0deg);
@@ -618,16 +602,10 @@
       }
       @media (prefers-reduced-motion: reduce) {
         h1,
-        nav a,
         .bio-text,
         .bio:hover .bio-text,
-        .bio:active .bio-text,
-        .coming-soon-text,
         .coming-soon::after,
-        .coming-soon .light,
-        .events h2,
-        .events li,
-        .footer { animation: none; }
+        .coming-soon .light { animation: none; }
       }
 
       /* ---- phone: single column ---- */
@@ -742,7 +720,7 @@
         if (window.location.hash === `#${panel.section.id}`) setPanel(panel, true);
       });
 
-      // Force the hover glitch on desktop and touch, even if hover media queries fail.
+      // Force the hover glitch on desktop, even if hover media queries fail.
       document.querySelectorAll("h1, .bio").forEach((element) => {
         const startGlitch = () => element.classList.add("glitch-hover");
         const stopGlitch = () => element.classList.remove("glitch-hover");
@@ -750,9 +728,6 @@
         element.addEventListener("pointerleave", stopGlitch);
         element.addEventListener("mouseenter", startGlitch);
         element.addEventListener("mouseleave", stopGlitch);
-        element.addEventListener("touchstart", startGlitch, { passive: true });
-        element.addEventListener("touchend", stopGlitch);
-        element.addEventListener("touchcancel", stopGlitch);
       });
     </script>
   </body>
