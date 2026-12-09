@@ -381,22 +381,63 @@
         }
       }
 
-      /* ---- right column: artwork in a dashed frame ---- */
+      /* ---- right column: artwork in a handmade white paper frame ---- */
       .art {
         grid-area: art;
         margin: 16vh 0 0;
       }
       .art .frame {
-        border: 2px dashed rgba(255, 255, 255, 0.95);
+        position: relative;
+        padding: 19px 17px 23px 21px;
+        color: #111;
+        background-color: #f7f2e7;
+        background-image:
+          radial-gradient(circle at 12% 18%, rgba(120, 92, 48, 0.13) 0 2px, transparent 3px),
+          radial-gradient(circle at 84% 76%, rgba(92, 70, 38, 0.11) 0 3px, transparent 4px),
+          repeating-linear-gradient(97deg, rgba(0, 0, 0, 0.025) 0 1px, transparent 1px 7px),
+          repeating-linear-gradient(4deg, rgba(255, 255, 255, 0.5) 0 2px, transparent 2px 9px),
+          linear-gradient(112deg, #fffdf5 0%, #f3ecdc 48%, #e9dfca 100%);
+        border: 4px solid #111;
+        border-width: 3px 6px 5px 4px;
+        border-radius: 3px 18px 5px 14px / 15px 4px 17px 6px;
         box-shadow:
-          9px 9px 0 rgba(255, 46, 136, 0.55),
-          -9px -9px 0 rgba(0, 229, 255, 0.35);
-        background: #000;
+          8px 10px 0 rgba(0, 0, 0, 0.88),
+          13px 15px 0 rgba(255, 46, 136, 0.38),
+          -7px -6px 0 rgba(0, 229, 255, 0.22),
+          inset 0 0 18px rgba(92, 70, 38, 0.16);
+        transform: rotate(-0.65deg) skewX(-0.35deg);
+      }
+      .art .frame::before,
+      .art .frame::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        z-index: 2;
+      }
+      .art .frame::before {
+        inset: 7px 6px 9px 8px;
+        border: 3px solid rgba(17, 17, 17, 0.92);
+        border-width: 2px 4px 3px 5px;
+        border-radius: 2px 13px 4px 10px / 10px 3px 12px 5px;
+        transform: rotate(0.28deg);
+      }
+      .art .frame::after {
+        inset: 13px 12px 15px 14px;
+        border: 2px solid rgba(17, 17, 17, 0.78);
+        border-width: 3px 2px 4px 2px;
+        border-radius: 9px 3px 11px 4px / 3px 12px 4px 10px;
+        transform: rotate(-0.22deg);
       }
       .art img {
+        position: relative;
+        z-index: 1;
         display: block;
         width: 100%;
         height: auto;
+        border: 3px solid #111;
+        border-width: 4px 3px 5px 3px;
+        border-radius: 2px 7px 3px 6px / 6px 2px 7px 3px;
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18);
       }
       /* ---- left column: next events ---- */
       .events { grid-area: events; margin-top: 44px; }
