@@ -32,6 +32,13 @@
         --acid: #39ff6a;
         --hazard: #ffe600;
         --ink: #050506;
+        --paper:
+          radial-gradient(ellipse at 18% 22%, rgba(0, 0, 0, 0.11) 0 8px, transparent 19px),
+          radial-gradient(ellipse at 84% 78%, rgba(0, 0, 0, 0.09) 0 7px, transparent 17px),
+          linear-gradient(96deg, transparent 0 42%, rgba(0, 0, 0, 0.09) 43%, transparent 45% 100%),
+          repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.045) 0 1px, transparent 1px 4px),
+          repeating-linear-gradient(91deg, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px 7px),
+          linear-gradient(100deg, #fff, #eee7d8);
       }
 
       * { box-sizing: border-box; }
@@ -91,13 +98,12 @@
         font-size: clamp(64px, 5.8vw, 118px);
         line-height: 0.98;
         color: #111;
-        background:
-          repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 4px),
-          linear-gradient(100deg, #fff, #f2efe6);
-        border: 4px solid #111;
-        border-radius: 3px 8px 2px 7px / 7px 2px 8px 3px;
-        box-shadow: 7px 8px 0 rgba(0, 0, 0, 0.85);
-        transform: rotate(-1.3deg);
+        background: var(--paper);
+        border: 5px solid #111;
+        border-width: 5px 7px 6px 8px;
+        border-radius: 2px 19px 4px 15px / 16px 3px 19px 5px;
+        box-shadow: 9px 10px 0 rgba(0, 0, 0, 0.85), 3px 4px 7px rgba(0, 0, 0, 0.45);
+        transform: rotate(-2deg) skewX(-1deg);
         transform-origin: left center;
         text-shadow:
           3px 0 rgba(255, 46, 136, 0.45),
@@ -109,9 +115,9 @@
       h1:active { animation: logo-glitch 0.22s steps(2, end) infinite; }
       @keyframes logo-glitch {
         0%, 100% {
-          transform: rotate(-1.3deg) translate(0, 0) skewX(0deg);
+          transform: rotate(-2deg) translate(0, 0) skewX(-1deg);
           text-shadow: 3px 0 rgba(255, 46, 136, 0.45), -3px 0 rgba(0, 229, 255, 0.4);
-          box-shadow: 7px 8px 0 rgba(0, 0, 0, 0.85);
+          box-shadow: 9px 10px 0 rgba(0, 0, 0, 0.85), 3px 4px 7px rgba(0, 0, 0, 0.45);
         }
         20% {
           transform: rotate(-2deg) translate(-4px, 1px) skewX(-5deg);
@@ -150,20 +156,38 @@
         letter-spacing: 0.03em;
         text-transform: uppercase;
         color: var(--ink);
-        background:
-          repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 4px),
-          linear-gradient(100deg, #fff, #f2efe6);
+        background: var(--paper);
         border: 3px solid #111;
-        border-radius: 2px 6px 3px 5px / 5px 3px 6px 2px;
+        border-width: 3px 5px 4px 6px;
+        border-radius: 1px 13px 3px 10px / 11px 2px 14px 4px;
         text-decoration: none;
         padding: 8px 14px 5px;
-        box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.85);
+        box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.85), 2px 3px 5px rgba(0, 0, 0, 0.4);
         transform-origin: left center;
       }
-      nav a:nth-child(odd) { transform: rotate(-1.1deg); }
-      nav a:nth-child(even) {
-        transform: rotate(0.8deg);
-        border-radius: 6px 2px 5px 3px / 3px 6px 2px 5px;
+      nav a:nth-child(1) {
+        transform: translateX(0) rotate(-2.2deg) skewX(-2deg);
+        border-radius: 1px 14px 3px 9px / 12px 2px 15px 4px;
+      }
+      nav a:nth-child(2) {
+        transform: translateX(7px) rotate(1.4deg) skewX(1deg);
+        border-width: 4px 3px 5px 6px;
+        border-radius: 12px 2px 10px 3px / 3px 13px 2px 11px;
+      }
+      nav a:nth-child(3) {
+        transform: translateX(2px) rotate(-1deg) skewX(2deg);
+        border-width: 3px 6px 5px 4px;
+        border-radius: 3px 11px 1px 14px / 9px 4px 12px 2px;
+      }
+      nav a:nth-child(4) {
+        transform: translateX(9px) rotate(2deg) skewX(-1deg);
+        border-width: 5px 4px 3px 6px;
+        border-radius: 13px 3px 12px 2px / 2px 12px 3px 10px;
+      }
+      nav a:nth-child(5) {
+        transform: translateX(3px) rotate(-1.7deg) skewX(1.5deg);
+        border-width: 3px 5px 6px 4px;
+        border-radius: 2px 15px 4px 11px / 13px 3px 10px 2px;
       }
       nav a#gigs-toggle span { padding: 0; }
       nav a:hover, nav a:focus-visible {
@@ -184,14 +208,13 @@
         letter-spacing: 0.015em;
         text-transform: uppercase;
         color: #111;
-        background:
-          repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 4px),
-          linear-gradient(100deg, #fff, #f2efe6);
+        background: var(--paper);
         border: 3px solid #111;
-        border-radius: 2px 8px 3px 7px / 7px 3px 8px 2px;
+        border-width: 4px 6px 5px 7px;
+        border-radius: 2px 17px 4px 13px / 14px 3px 18px 5px;
         padding: 16px 18px 12px;
-        box-shadow: 7px 8px 0 rgba(0, 0, 0, 0.85);
-        transform: rotate(-0.7deg);
+        box-shadow: 8px 9px 0 rgba(0, 0, 0, 0.85), 3px 4px 7px rgba(0, 0, 0, 0.42);
+        transform: rotate(-1.2deg) skewX(-0.7deg);
         text-shadow: 1px 0 rgba(0, 0, 0, 0.22);
       }
 
@@ -360,13 +383,12 @@
         letter-spacing: 0.03em;
         text-transform: uppercase;
         color: var(--ink);
-        background:
-          repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 4px),
-          linear-gradient(100deg, #fff, #f2efe6);
+        background: var(--paper);
         border: 3px solid #111;
-        border-radius: 2px 6px 3px 5px / 5px 3px 6px 2px;
-        box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.85);
-        transform: rotate(-1deg);
+        border-width: 3px 5px 4px 6px;
+        border-radius: 1px 13px 3px 10px / 11px 2px 14px 4px;
+        box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.85), 2px 3px 5px rgba(0, 0, 0, 0.4);
+        transform: rotate(-1.8deg) skewX(-1.5deg);
       }
       .events ul {
         width: fit-content;
@@ -379,8 +401,13 @@
         letter-spacing: 0.015em;
         text-transform: uppercase;
         color: #111;
-        background: rgba(255, 255, 255, 0.88);
-        text-shadow: 2px 2px 0 rgba(255, 46, 136, 0.35);
+        background: var(--paper);
+        border: 3px solid #111;
+        border-width: 3px 5px 4px 6px;
+        border-radius: 2px 14px 3px 11px / 12px 3px 15px 4px;
+        box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.82);
+        transform: rotate(0.7deg) skewX(0.8deg);
+        text-shadow: 1px 0 rgba(0, 0, 0, 0.2);
       }
       .events li::before {
         content: "» ";
@@ -397,9 +424,14 @@
         font-size: 19px;
         letter-spacing: 0.02em;
         text-transform: uppercase;
-        color: rgba(0, 0, 0, 0.82);
-        background: rgba(255, 255, 255, 0.88);
-        text-shadow: 2px 2px 0 rgba(255, 46, 136, 0.3);
+        color: rgba(0, 0, 0, 0.88);
+        background: var(--paper);
+        border: 3px solid #111;
+        border-width: 3px 5px 4px 6px;
+        border-radius: 1px 12px 3px 10px / 10px 2px 13px 4px;
+        box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.82);
+        transform: rotate(-0.9deg) skewX(-1deg);
+        text-shadow: 1px 0 rgba(0, 0, 0, 0.18);
       }
 
       /* Fast glitch across all text every time the page loads/reloads. */
@@ -425,11 +457,11 @@
       h1 { animation: logo-load-glitch 0.48s steps(2, end) 0.15s 3 backwards; }
       @keyframes logo-load-glitch {
         0%, 100% {
-          transform: rotate(-1.3deg) translate(0, 0) skewX(0deg);
+          transform: rotate(-2deg) translate(0, 0) skewX(-1deg);
           clip-path: inset(0 0 0 0);
           filter: none;
           text-shadow: 3px 0 rgba(255, 46, 136, 0.45), -3px 0 rgba(0, 229, 255, 0.4);
-          box-shadow: 7px 8px 0 rgba(0, 0, 0, 0.85);
+          box-shadow: 9px 10px 0 rgba(0, 0, 0, 0.85), 3px 4px 7px rgba(0, 0, 0, 0.45);
         }
         18% {
           transform: rotate(-2.4deg) translate(-9px, 2px) skewX(-9deg);
