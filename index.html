@@ -109,10 +109,9 @@
           3px 0 rgba(255, 46, 136, 0.45),
           -3px 0 rgba(0, 229, 255, 0.4);
       }
-      @media (hover: hover) and (pointer: fine) {
-        h1:hover { animation: logo-glitch 0.18s steps(2, end) infinite; }
-      }
-      h1:active { animation: logo-glitch 0.18s steps(2, end) infinite; }
+      h1:hover,
+      h1.glitch-hover,
+      h1:active { animation: logo-glitch 0.18s steps(2, end) infinite !important; }
       @keyframes logo-glitch {
         0%, 100% {
           transform: rotate(-2deg) translate(0, 0) skewX(-1deg);
@@ -576,10 +575,9 @@
         display: inline-block;
         animation: bio-text-glitch 0.48s steps(2, end) 0.22s 3 backwards;
       }
-      @media (hover: hover) and (pointer: fine) {
-        .bio:hover .bio-text { animation: bio-text-glitch 0.18s steps(2, end) infinite; }
-      }
-      .bio:active .bio-text { animation: bio-text-glitch 0.18s steps(2, end) infinite; }
+      .bio:hover .bio-text,
+      .bio.glitch-hover .bio-text,
+      .bio:active .bio-text { animation: bio-text-glitch 0.18s steps(2, end) infinite !important; }
       @keyframes bio-text-glitch {
         0%, 100% {
           transform: translate(0, 0) skewX(0deg);
@@ -742,6 +740,19 @@
         });
 
         if (window.location.hash === `#${panel.section.id}`) setPanel(panel, true);
+      });
+
+      // Force the hover glitch on desktop and touch, even if hover media queries fail.
+      document.querySelectorAll("h1, .bio").forEach((element) => {
+        const startGlitch = () => element.classList.add("glitch-hover");
+        const stopGlitch = () => element.classList.remove("glitch-hover");
+        element.addEventListener("pointerenter", startGlitch);
+        element.addEventListener("pointerleave", stopGlitch);
+        element.addEventListener("mouseenter", startGlitch);
+        element.addEventListener("mouseleave", stopGlitch);
+        element.addEventListener("touchstart", startGlitch, { passive: true });
+        element.addEventListener("touchend", stopGlitch);
+        element.addEventListener("touchcancel", stopGlitch);
       });
     </script>
   </body>
