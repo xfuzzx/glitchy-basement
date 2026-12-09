@@ -101,8 +101,9 @@
           -3px 0 rgba(0, 229, 255, 0.4);
       }
       @media (hover: hover) and (pointer: fine) {
-        h1:hover { animation: logo-glitch 0.28s steps(2, end) infinite; }
+        h1:hover { animation: logo-glitch 0.22s steps(2, end) infinite; }
       }
+      h1:active { animation: logo-glitch 0.22s steps(2, end) infinite; }
       @keyframes logo-glitch {
         0%, 100% {
           transform: rotate(-1.3deg) translate(0, 0) skewX(0deg);
@@ -131,7 +132,7 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        h1:hover { animation: none; }
+        h1:hover, h1:active { animation: none; }
       }
       nav {
         display: flex;
@@ -396,17 +397,63 @@
       .events h2,
       .events li,
       .footer {
-        animation: page-load-text-glitch 0.62s steps(2, end) backwards;
+        animation: page-load-text-glitch 0.85s steps(2, end) backwards;
       }
-      nav a:nth-child(1) { animation-delay: 0.02s; }
-      nav a:nth-child(2) { animation-delay: 0.04s; }
-      nav a:nth-child(3) { animation-delay: 0.06s; }
-      nav a:nth-child(4) { animation-delay: 0.08s; }
-      nav a:nth-child(5) { animation-delay: 0.1s; }
-      .bio { animation-delay: 0.07s; }
-      .coming-soon-text { animation-delay: 0.11s; }
-      .events h2, .events li { animation-delay: 0.05s; }
-      .footer { animation-delay: 0.14s; }
+      nav a:nth-child(1) { animation-delay: 0.17s; }
+      nav a:nth-child(2) { animation-delay: 0.19s; }
+      nav a:nth-child(3) { animation-delay: 0.21s; }
+      nav a:nth-child(4) { animation-delay: 0.23s; }
+      nav a:nth-child(5) { animation-delay: 0.25s; }
+      .bio { animation-delay: 0.22s; }
+      .coming-soon-text { animation-delay: 0.26s; }
+      .events h2, .events li { animation-delay: 0.2s; }
+      .footer { animation-delay: 0.29s; }
+      /* Extra-strong logo glitch so it is unmistakable on every reload. */
+      h1 { animation: logo-load-glitch 0.48s steps(2, end) 0.15s 3 backwards; }
+      @keyframes logo-load-glitch {
+        0%, 100% {
+          transform: rotate(-1.3deg) translate(0, 0) skewX(0deg);
+          clip-path: inset(0 0 0 0);
+          filter: none;
+          text-shadow: 3px 0 rgba(255, 46, 136, 0.45), -3px 0 rgba(0, 229, 255, 0.4);
+          box-shadow: 7px 8px 0 rgba(0, 0, 0, 0.85);
+        }
+        18% {
+          transform: rotate(-2.4deg) translate(-9px, 2px) skewX(-9deg);
+          clip-path: inset(0 0 52% 0);
+          filter: invert(1) contrast(1.6);
+          text-shadow: 10px 0 rgba(255, 46, 136, 1), -10px 0 rgba(0, 229, 255, 1);
+          box-shadow: -9px 8px 0 rgba(255, 46, 136, 0.9), 10px -5px 0 rgba(0, 229, 255, 0.8);
+        }
+        36% {
+          transform: rotate(-0.2deg) translate(9px, -3px) skewX(8deg) scaleY(1.05);
+          clip-path: inset(48% 0 0 0);
+          filter: contrast(2) saturate(2.5);
+          text-shadow: -11px 3px rgba(255, 46, 136, 1), 11px -3px rgba(0, 229, 255, 1);
+          box-shadow: 10px -6px 0 rgba(0, 0, 0, 0.95), -9px 7px 0 rgba(57, 255, 106, 0.8);
+        }
+        54% {
+          transform: rotate(-2deg) translate(-7px, 3px) skewX(-6deg) scale(1.04);
+          clip-path: inset(20% 0 38% 0);
+          filter: invert(0.85) contrast(1.8);
+          text-shadow: 8px -4px rgba(0, 229, 255, 1), -8px 4px rgba(255, 46, 136, 1);
+          box-shadow: 5px 11px 0 rgba(255, 46, 136, 0.9), -10px -4px 0 rgba(0, 229, 255, 0.85);
+        }
+        72% {
+          transform: rotate(-0.6deg) translate(7px, 2px) skewX(7deg);
+          clip-path: inset(0 0 64% 0);
+          filter: contrast(2.2) saturate(2);
+          text-shadow: -9px 0 rgba(57, 255, 106, 1), 9px 0 rgba(255, 46, 136, 1), 0 -4px rgba(0, 229, 255, 0.95);
+          box-shadow: -7px -7px 0 rgba(0, 0, 0, 0.95), 10px 8px 0 rgba(255, 46, 136, 0.85);
+        }
+        88% {
+          transform: rotate(-1.7deg) translate(-3px, -1px) skewX(-3deg);
+          clip-path: inset(0 0 0 0);
+          filter: saturate(1.8);
+          text-shadow: 6px 0 rgba(255, 46, 136, 0.9), -6px 0 rgba(0, 229, 255, 0.9);
+          box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.9);
+        }
+      }
       @keyframes page-load-text-glitch {
         0% {
           translate: 0 0;
