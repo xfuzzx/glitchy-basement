@@ -467,9 +467,9 @@
       .bio-text {
         animation: page-load-text-glitch 0.22s steps(2, end) backwards;
       }
-      .bio-text { animation-delay: 1.1s; }
-      h1 { animation: logo-load-glitch 0.22s steps(2, end) 1s 4 backwards; }
-      h1.refresh-glitch { animation: logo-load-glitch 0.22s steps(2, end) 8 !important; }
+      .bio-text { animation-delay: 0.8s; }
+      h1 { animation: logo-load-glitch 0.22s steps(2, end) 0.7s 2 backwards; }
+      h1.refresh-glitch { animation: logo-load-glitch 0.22s steps(2, end) 4 !important; }
       @keyframes logo-load-glitch {
         0%, 100% {
           transform: rotate(-2deg) translate(0, 0) skewX(-1deg);
@@ -559,11 +559,11 @@
       /* Bio text glitches like the band logo: fast on refresh, slower on hover only. */
       .bio-text {
         display: inline-block;
-        animation: bio-text-glitch 0.22s steps(2, end) 1.1s 4 backwards;
+        animation: bio-text-glitch 0.22s steps(2, end) 0.8s 2 backwards;
       }
       .bio:hover .bio-text,
       .bio.glitch-hover .bio-text { animation: bio-text-glitch 0.38s steps(2, end) infinite !important; }
-      .bio.refresh-glitch .bio-text { animation: bio-text-glitch 0.22s steps(2, end) 8 !important; }
+      .bio.refresh-glitch .bio-text { animation: bio-text-glitch 0.22s steps(2, end) 4 !important; }
       @keyframes bio-text-glitch {
         0%, 100% {
           transform: translate(0, 0) skewX(0deg);
@@ -728,8 +728,8 @@
         glitchTargets.forEach((element) => element.classList.add("refresh-glitch"));
         window.setTimeout(() => {
           glitchTargets.forEach((element) => element.classList.remove("refresh-glitch"));
-        }, 1900);
-      }, 900);
+        }, 1000);
+      }, 600);
 
       // Force the hover glitch on desktop, even if hover media queries fail.
       glitchTargets.forEach((element) => {
