@@ -119,6 +119,7 @@
 
       /* ---- centre column: bio ---- */
       main { grid-area: main; padding-top: 18px; }
+      main[hidden] { display: none; }
       .bio {
         margin: 0;
         font-size: clamp(28px, 2vw, 38px);
@@ -217,14 +218,14 @@
         <h1>Glitchy<br />Basement</h1>
         <nav aria-label="Sections">
           <a href="./">Home</a>
-          <a href="#about">About</a>
+          <a href="#about" id="about-toggle" data-panel-toggle aria-expanded="false" aria-controls="about">About</a>
           <a href="#next-events" id="gigs-toggle" data-panel-toggle aria-expanded="false" aria-controls="next-events"><span>Gigs</span></a>
           <a href="#links" id="links-toggle" data-panel-toggle aria-expanded="false" aria-controls="links">Links</a>
           <a href="#booking" id="booking-toggle" data-panel-toggle aria-expanded="false" aria-controls="booking">Booking</a>
         </nav>
       </header>
 
-      <main id="about">
+      <main id="about" aria-label="About" hidden>
         <p class="bio">Bio: Garage/Lo-Fi - DIY project for weirdos and misfits</p>
       </main>
 
